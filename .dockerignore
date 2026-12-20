@@ -1,0 +1,17 @@
+**
+!package.json
+!pnpm-lock.yaml
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!prisma.config.ts
+!prisma/
+!prisma/schema.prisma
+!src/
+!src/**
+!public/
+!public/**
+src/generated/
+**/.env*
+**/*.pem
+**/*.key
