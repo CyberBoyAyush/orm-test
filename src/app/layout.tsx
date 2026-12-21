@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Prisma 7.1.0 vs Drizzle 0.45.0 | ORM Performance Comparison",
   description:
-    "A comprehensive performance comparison between Prisma 7.1.0 and Drizzle ORM 0.45.0 using real-world database queries on Neon PostgreSQL.",
+    "A comprehensive performance comparison between Prisma 7.1.0 and Drizzle ORM 0.45.0 using real-world database queries on PostgreSQL 18.",
 };
 
 export default function RootLayout({

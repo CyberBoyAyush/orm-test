@@ -303,8 +303,8 @@ await db.delete(users)
                 <p>
                   This is a live benchmark of <strong className="text-emerald-400">Prisma 7.1.0</strong> and{" "}
                   <strong className="text-sky-400">Drizzle ORM 0.45.0</strong> hitting the same{" "}
-                  <strong className="text-zinc-300">Neon PostgreSQL</strong> database via Next.js server actions. Prisma uses
-                  the PrismaNeon adapter; Drizzle uses neon-serverless with the same <code>DATABASE_URL</code>.
+                  <strong className="text-zinc-300">PostgreSQL 18</strong> database via Next.js server actions. Prisma uses
+                  @prisma/adapter-pg and Drizzle uses node-postgres. Both share one <code>pg.Pool</code>.
                 </p>
                 <p>
                   Each run executes the Prisma flow and then the Drizzle flow with identical inputs. Timings capture total
@@ -314,8 +314,8 @@ await db.delete(users)
                 <div className="pt-4 border-t border-zinc-800">
                   <h3 className="text-zinc-200 font-semibold mb-2">Infrastructure</h3>
                   <ul className="list-disc list-inside space-y-1 text-sm text-zinc-500">
-                    <li><strong className="text-zinc-300">Database</strong> - Neon PostgreSQL (serverless) in AWS ap-southeast-1</li>
-                    <li><strong className="text-zinc-300">Website</strong> - Hosted on Railway in the same region to keep latency stable</li>
+                    <li><strong className="text-zinc-300">Database</strong> - PostgreSQL 18 on Coolify</li>
+                    <li><strong className="text-zinc-300">Connections</strong> - Both ORMs share a connection pool</li>
                   </ul>
                 </div>
                 <div className="pt-4 border-t border-zinc-800">
@@ -430,7 +430,7 @@ await db.delete(users)
                   <div>
                     <h3 className="text-zinc-200 font-semibold mb-1">Fair Comparison</h3>
                     <p className="text-sm">
-                      Both ORMs hit the same schema, dataset, region, and <code>DATABASE_URL</code>. Query shapes,
+                      Both ORMs use the same schema, dataset, and <code>DATABASE_URL</code>. Query shapes,
                       filters, joins, groupings, and limits are mirrored as closely as the APIs allow.
                     </p>
                   </div>
@@ -453,7 +453,7 @@ await db.delete(users)
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
               <div className="flex items-center gap-2">
                 <Database className="h-4 w-4" />
-                <span>Powered by Neon PostgreSQL</span>
+                <span>Powered by PostgreSQL 18</span>
               </div>
               <Link href="/">
                 <Button variant="outline" size="sm" className="bg-zinc-900 border-zinc-700 text-zinc-400">

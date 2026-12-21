@@ -1,22 +1,17 @@
 import { config } from "dotenv";
-import { neonConfig } from "@neondatabase/serverless";
-import { PrismaNeon } from "@prisma/adapter-neon";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client.js";
-import ws from "ws";
 
 config({ path: ".env" });
 
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
-  console.error("Available env vars:", Object.keys(process.env).filter(k => k.includes("DATABASE")));
   throw new Error("DATABASE_URL environment variable is not set. Please check your .env file.");
 }
 
-neonConfig.webSocketConstructor = ws;
-
 console.log("🔗 Connecting to database...");
-const adapter = new PrismaNeon({ connectionString });
+const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 function generateId(): string {

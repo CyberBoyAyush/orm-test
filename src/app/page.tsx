@@ -3,8 +3,6 @@
 import { useState, useCallback } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TestCard } from "@/components/test-card";
 import { ComparisonChart } from "@/components/comparison-chart";
@@ -220,7 +218,7 @@ export default function Home() {
             </h1>
             <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
               A comprehensive performance benchmark comparing Prisma 7.1.0 and Drizzle ORM 0.45.0
-              with real database queries on Neon PostgreSQL.
+              with real database queries on PostgreSQL 18.
             </p>
             <div className="max-w-2xl mx-auto pt-2 space-y-3">
               <p className="text-sm text-zinc-500 leading-relaxed">
@@ -232,11 +230,11 @@ export default function Home() {
               <div className="flex items-center justify-center gap-4 text-xs text-zinc-500">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  Database: Neon (Singapore)
+                  Database: PostgreSQL 18
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
-                  Hosted on Railway (Singapore)
+                  Deployed with Coolify
                 </span>
               </div>
             </div>
@@ -431,7 +429,7 @@ export default function Home() {
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
                   <Database className="h-4 w-4" />
-                  <span>Powered by Neon PostgreSQL</span>
+                  <span>Powered by PostgreSQL 18</span>
                 </div>
                 <span className="hidden md:inline text-zinc-700">•</span>
                 <span>
@@ -453,7 +451,8 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 hover:text-zinc-300 transition-colors"
                 >
-                  <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <span className="sr-only">Twitter/X</span>
+                  <svg aria-hidden="true" className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                 </a>
@@ -474,12 +473,12 @@ export default function Home() {
                   Drizzle <ExternalLink className="h-3 w-3" />
                 </a>
                 <a
-                  href="https://neon.tech"
+                  href="https://www.postgresql.org/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 hover:text-zinc-300 transition-colors"
                 >
-                  Neon <ExternalLink className="h-3 w-3" />
+                  PostgreSQL <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
             </div>

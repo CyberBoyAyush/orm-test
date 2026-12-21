@@ -1,14 +1,13 @@
-# ORM Benchmark: Prisma vs Drizzle on Neon
+# ORM Benchmark: Prisma vs Drizzle on PostgreSQL
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.0.7-000000?logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org)
 [![Prisma](https://img.shields.io/badge/Prisma-7.1.0-2D3748?logo=prisma)](https://www.prisma.io)
 [![Drizzle ORM](https://img.shields.io/badge/Drizzle-0.45.0-0A7EA4?logo=drizzle)](https://orm.drizzle.team)
-[![Neon](https://img.shields.io/badge/Neon-PostgreSQL-008F5A?logo=neondatabase)](https://neon.tech)
-[![Railway](https://img.shields.io/badge/Hosted_on-Railway-0B0D0E?logo=railway)](https://railway.app)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791)](https://www.postgresql.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-workspace-F69220?logo=pnpm)](https://pnpm.io)
 
-A live side by side benchmark comparing Prisma 7.1.0 and Drizzle ORM 0.45.0 on the same Neon PostgreSQL database. The app runs on Next.js App Router with server actions; each test executes Prisma and Drizzle flows back to back against the identical `DATABASE_URL`.
+A live side by side benchmark comparing Prisma 7.1.0 and Drizzle ORM 0.45.0 on the same PostgreSQL database. The app runs on Next.js App Router with server actions; each test executes Prisma and Drizzle flows back to back against the identical `DATABASE_URL`.
 
 ## What we test
 - CRUD operations on users and posts
@@ -27,9 +26,8 @@ Query shapes, filters, joins, limits, and payload sizes are mirrored between ORM
 - Seed script: `prisma/seed.ts` generates realistic names, emails, titles, content, view counts up to 50k, and relational links
 
 ## Infrastructure
-- Database: Neon PostgreSQL serverless, region ap-southeast-1
-- Hosting: Railway in ap-southeast-1 to keep latency aligned with the database
-- Prisma uses `@prisma/adapter-neon`; Drizzle uses `@neondatabase/serverless` with the same connection string
+- Coolify hosts the app and a private PostgreSQL 18 database. Production uses a runtime-only `DATABASE_URL` with `sslmode=verify-full` and a mounted trust certificate.
+- Prisma uses `@prisma/adapter-pg`; Drizzle uses `drizzle-orm/node-postgres`. They share a five-connection pool.
 
 ## Measurement approach
 - Each click runs one Prisma pass and one Drizzle pass sequentially
@@ -38,11 +36,12 @@ Query shapes, filters, joins, limits, and payload sizes are mirrored between ORM
 - Write heavy tests create timestamped data and delete it before returning to keep the seeded baseline stable
 
 ## Running locally
-Prerequisites: pnpm, Node 18+, a Neon (or any Postgres) `DATABASE_URL`.
+Prerequisites: pnpm, Node 24, and a local PostgreSQL `DATABASE_URL` in `.env`. Use a dedicated development database for schema changes and seeding.
 
 ```bash
 pnpm install
 pnpm prisma generate
+pnpm db:push             # create tables on an empty local database
 pnpm db:seed             # optional, seeds the dataset described above
 pnpm dev                 # starts Next.js on http://localhost:3000
 ```
@@ -62,9 +61,8 @@ pnpm start
 ## Tech stack
 - Next.js App Router with server actions
 - TypeScript and Tailwind CSS
-- Prisma 7.1.0 with PrismaNeon adapter
-- Drizzle ORM 0.45.0 with Neon serverless driver
-- Neon PostgreSQL
+- Prisma 7.1.0 and Drizzle ORM 0.45.0 with node-postgres
+- PostgreSQL 18
 - Recharts for visualization
 - Biome for lint and format
 
